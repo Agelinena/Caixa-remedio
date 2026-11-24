@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="830" viewBox="0 0 1020 830" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="510" y="34" font-size="22" text-anchor="middle" fill="#111827" font-weight="bold">Como ligar cada componente no ESP32</text>
+<text x="510" y="56" font-size="14" text-anchor="middle" fill="#374151">Todos os GND vão no GND do ESP32 · nenhum resistor de pull-up · firmware 0.2.1</text>
+<g transform="translate(20,70)"><rect width="480" height="230" rx="12" fill="#f9fafb" stroke="#d1d5db"/><text x="16" y="28" font-size="17" text-anchor="start" fill="#111827" font-weight="bold">LED (7×)</text>
+<text x="16" y="48" font-size="12" text-anchor="start" fill="#4b5563">Domingo D13 · Segunda D14 · Terça D27 · Quarta RX2</text>
+<text x="16" y="64" font-size="12" text-anchor="start" fill="#4b5563">Quinta TX2 · Sexta D18 · Sábado D19</text>
+<rect x="28" y="104" width="84" height="32" rx="6" fill="#1f2937"/><text x="70" y="125" font-size="13" text-anchor="middle" fill="#f9fafb" font-weight="bold">D13…</text>
+<text x="70" y="154" font-size="11" text-anchor="middle" fill="#4b5563">pino do LED do dia</text>
+<polyline points="112,120 150,120" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="150,120 158,120 162,113 169.2,127 176.4,113 183.6,127 190.8,113 198,127 202,120 210,120" fill="none" stroke="#92400e" stroke-width="2.5"/>
+<text x="180" y="106" font-size="12" text-anchor="middle" fill="#92400e" font-weight="bold">330 Ω</text>
+<polyline points="210,120 250,120" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polygon points="250,104 250,136 282,120" fill="#fecaca" stroke="#b42318" stroke-width="2.5"/><line x1="284" y1="102" x2="284" y2="138" stroke="#b42318" stroke-width="3"/><line x1="270" y1="98" x2="282" y2="86" stroke="#b42318" stroke-width="2"/><line x1="278" y1="102" x2="290" y2="90" stroke="#b42318" stroke-width="2"/><text x="250" y="158" font-size="11" text-anchor="middle" fill="#b42318">perna longa (+)</text>
+<text x="300" y="82" font-size="11" text-anchor="start" fill="#b42318">perna curta (−)</text>
+<polyline points="284,120 360,120 360,150" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="360,150 360,162" fill="none" stroke="#111827" stroke-width="2.5"/>
+<line x1="346" y1="162" x2="374" y2="162" stroke="#111827" stroke-width="2.5"/><line x1="351" y1="168" x2="369" y2="168" stroke="#111827" stroke-width="2.5"/><line x1="356" y1="174" x2="364" y2="174" stroke="#111827" stroke-width="2.5"/><text x="360" y="192" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold">GND</text>
+<text x="240" y="214" font-size="12" text-anchor="middle" fill="#4b5563">Azul ou branco: use 100 Ω no lugar de 330 Ω</text>
+</g>
+<g transform="translate(520,70)"><rect width="480" height="230" rx="12" fill="#f9fafb" stroke="#d1d5db"/><text x="16" y="28" font-size="17" text-anchor="start" fill="#111827" font-weight="bold">Reed switch (7×)</text>
+<text x="16" y="48" font-size="12" text-anchor="start" fill="#4b5563">Domingo D23 · Segunda D25 · Terça D26 · Quarta D32</text>
+<text x="16" y="64" font-size="12" text-anchor="start" fill="#4b5563">Quinta D33 · Sexta D5 · Sábado D15</text>
+<rect x="28" y="104" width="84" height="32" rx="6" fill="#1f2937"/><text x="70" y="125" font-size="13" text-anchor="middle" fill="#f9fafb" font-weight="bold">D23…</text>
+<text x="70" y="154" font-size="11" text-anchor="middle" fill="#4b5563">pino do reed do dia</text>
+<polyline points="112,120 190,120" fill="none" stroke="#111827" stroke-width="2.5"/>
+<rect x="190" y="106" width="110" height="28" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><polyline points="198,120 250,117" fill="none" stroke="#374151" stroke-width="2.5"/>
+<polyline points="240,123 292,120" fill="none" stroke="#374151" stroke-width="2.5"/>
+<text x="245" y="98" font-size="11" text-anchor="middle" fill="#0369a1">reed (sem lado certo)</text>
+<polyline points="300,120 360,120 360,150" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="360,150 360,162" fill="none" stroke="#111827" stroke-width="2.5"/>
+<line x1="346" y1="162" x2="374" y2="162" stroke="#111827" stroke-width="2.5"/><line x1="351" y1="168" x2="369" y2="168" stroke="#111827" stroke-width="2.5"/><line x1="356" y1="174" x2="364" y2="174" stroke="#111827" stroke-width="2.5"/><text x="360" y="192" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold">GND</text>
+<text x="240" y="214" font-size="12" text-anchor="middle" fill="#4b5563">Sem resistor: o firmware liga o pull-up interno</text>
+</g>
+<g transform="translate(20,320)"><rect width="480" height="230" rx="12" fill="#f9fafb" stroke="#d1d5db"/><text x="16" y="28" font-size="17" text-anchor="start" fill="#111827" font-weight="bold">Botão (1×)</text>
+<text x="16" y="48" font-size="12" text-anchor="start" fill="#4b5563">Toque curto silencia · 3 s pareia o app</text>
+<text x="16" y="64" font-size="12" text-anchor="start" fill="#4b5563">10 s apaga o Wi-Fi · 20 s apaga tudo</text>
+<rect x="28" y="104" width="84" height="32" rx="6" fill="#1f2937"/><text x="70" y="125" font-size="13" text-anchor="middle" fill="#f9fafb" font-weight="bold">D12</text>
+<text x="70" y="154" font-size="11" text-anchor="middle" fill="#4b5563">botão</text>
+<polyline points="112,120 200,120" fill="none" stroke="#111827" stroke-width="2.5"/>
+<circle cx="204" cy="120" r="4" fill="#111827"/><circle cx="276" cy="120" r="4" fill="#111827"/><polyline points="200,104 280,104" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<polyline points="240,104 240,84" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<polyline points="228,84 252,84" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
+<polyline points="280,120 360,120 360,126" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="360,126 360,138" fill="none" stroke="#111827" stroke-width="2.5"/>
+<line x1="346" y1="138" x2="374" y2="138" stroke="#111827" stroke-width="2.5"/><line x1="351" y1="144" x2="369" y2="144" stroke="#111827" stroke-width="2.5"/><line x1="356" y1="150" x2="364" y2="150" stroke="#111827" stroke-width="2.5"/><text x="360" y="168" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold">GND</text>
+<text x="220" y="200" font-size="12" text-anchor="middle" fill="#4b5563">Tátil 6×6 mm: use duas pernas de lados opostos</text>
+<text x="220" y="218" font-size="12" text-anchor="middle" fill="#b42318">Não ligue nada que leve o D12 ao 3V3 (a placa não liga)</text>
+</g>
+<g transform="translate(520,320)"><rect width="480" height="230" rx="12" fill="#f9fafb" stroke="#d1d5db"/><text x="16" y="28" font-size="17" text-anchor="start" fill="#111827" font-weight="bold">Buzzer ativo — ligação direta</text>
+<text x="16" y="48" font-size="12" text-anchor="start" fill="#4b5563">Mais simples; o som sai em 3,3 V</text>
+<rect x="28" y="104" width="84" height="32" rx="6" fill="#1f2937"/><text x="70" y="125" font-size="13" text-anchor="middle" fill="#f9fafb" font-weight="bold">D4</text>
+<text x="70" y="154" font-size="11" text-anchor="middle" fill="#4b5563">buzzer</text>
+<polyline points="112,120 200,120" fill="none" stroke="#111827" stroke-width="2.5"/>
+<circle cx="240" cy="120" r="30" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/><text x="240" y="125" font-size="11" text-anchor="middle" fill="#c2410c" font-weight="bold">BUZZER</text>
+<text x="200" y="108" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">+</text>
+<text x="282" y="108" font-size="16" text-anchor="middle" fill="#c2410c" font-weight="bold">−</text>
+<polyline points="270,120 360,120 360,126" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="360,126 360,138" fill="none" stroke="#111827" stroke-width="2.5"/>
+<line x1="346" y1="138" x2="374" y2="138" stroke="#111827" stroke-width="2.5"/><line x1="351" y1="144" x2="369" y2="144" stroke="#111827" stroke-width="2.5"/><line x1="356" y1="150" x2="364" y2="150" stroke="#111827" stroke-width="2.5"/><text x="360" y="168" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold">GND</text>
+<text x="220" y="200" font-size="12" text-anchor="middle" fill="#4b5563">Tem que ser ATIVO (apita sozinho ligado em 3V3/GND)</text>
+<text x="220" y="218" font-size="12" text-anchor="middle" fill="#4b5563">Ficou baixo? Use a ligação com transistor (abaixo)</text>
+</g>
+<g transform="translate(20,570)"><rect width="480" height="230" rx="12" fill="#f9fafb" stroke="#d1d5db"/><text x="16" y="28" font-size="17" text-anchor="start" fill="#111827" font-weight="bold">Buzzer com transistor (opcional)</text>
+<text x="16" y="48" font-size="12" text-anchor="start" fill="#4b5563">Mais alto: o buzzer recebe 5 V</text>
+<rect x="18" y="134" width="84" height="32" rx="6" fill="#1f2937"/><text x="60" y="155" font-size="13" text-anchor="middle" fill="#f9fafb" font-weight="bold">D4</text>
+<polyline points="102,150 130,150" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="130,150 138,150 142,143 149.2,157 156.4,143 163.6,157 170.8,143 178,157 182,150 190,150" fill="none" stroke="#92400e" stroke-width="2.5"/>
+<text x="160" y="136" font-size="12" text-anchor="middle" fill="#92400e" font-weight="bold">1 kΩ</text>
+<polyline points="190,150 240,150" fill="none" stroke="#111827" stroke-width="2.5"/>
+<circle cx="262" cy="150" r="26" fill="#fff" stroke="#111827" stroke-width="2"/><line x1="248" y1="136" x2="248" y2="164" stroke="#111827" stroke-width="3"/><polyline points="248,143 270,128 270,100" fill="none" stroke="#111827" stroke-width="2.5"/>
+<polyline points="248,157 270,172 270,190" fill="none" stroke="#111827" stroke-width="2.5"/>
+<text x="296" y="154" font-size="11" text-anchor="start" fill="#111827" font-weight="bold">BC547</text>
+<text x="276" y="118" font-size="11" text-anchor="start" fill="#111827">C</text>
+<text x="276" y="186" font-size="11" text-anchor="start" fill="#111827">E</text>
+<text x="236" y="146" font-size="11" text-anchor="end" fill="#111827">B</text>
+<polyline points="270,190 270,202" fill="none" stroke="#111827" stroke-width="2.5"/>
+<line x1="256" y1="202" x2="284" y2="202" stroke="#111827" stroke-width="2.5"/><line x1="261" y1="208" x2="279" y2="208" stroke="#111827" stroke-width="2.5"/><line x1="266" y1="214" x2="274" y2="214" stroke="#111827" stroke-width="2.5"/><text x="270" y="232" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold">GND</text>
+<circle cx="270" cy="78" r="20" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/><text x="270" y="82" font-size="11" text-anchor="middle" fill="#c2410c" font-weight="bold">BZ</text>
+<text x="256" y="104" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">−</text>
+<text x="256" y="62" font-size="13" text-anchor="middle" fill="#c2410c" font-weight="bold">+</text>
+<polyline points="270,58 270,50 400,50" fill="none" stroke="#111827" stroke-width="2.5"/>
+<rect x="378" y="50" width="84" height="32" rx="6" fill="#1f2937"/><text x="420" y="71" font-size="13" text-anchor="middle" fill="#f9fafb" font-weight="bold">VIN</text>
+<text x="420" y="100" font-size="11" text-anchor="middle" fill="#4b5563">5 V do USB</text>
+<text x="410" y="190" font-size="11" text-anchor="middle" fill="#4b5563">BC547 de frente (face reta):</text>
+<text x="410" y="207" font-size="13" text-anchor="middle" fill="#111827" font-weight="bold">C · B · E</text>
+</g>
+<g transform="translate(520,570)"><rect width="480" height="230" rx="12" fill="#f9fafb" stroke="#d1d5db"/><text x="16" y="28" font-size="17" text-anchor="start" fill="#111827" font-weight="bold">RTC DS3231 (1×)</text>
+<text x="16" y="48" font-size="12" text-anchor="start" fill="#4b5563">Guarda a hora sem internet</text>
+<rect x="40" y="70" width="140" height="130" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="110" y="92" font-size="13" text-anchor="middle" fill="#15803d" font-weight="bold">RTC DS3231</text>
+<text x="170" y="120" font-size="12" text-anchor="end" fill="#111827" font-weight="bold">VCC</text>
+<polyline points="180,116 330,116" fill="none" stroke="#b42318" stroke-width="2.5"/>
+<rect x="330" y="106" width="70" height="20" rx="5" fill="#1f2937"/><text x="365" y="120" font-size="12" text-anchor="middle" fill="#f9fafb" font-weight="bold">3V3</text>
+<text x="170" y="144" font-size="12" text-anchor="end" fill="#111827" font-weight="bold">GND</text>
+<polyline points="180,140 330,140" fill="none" stroke="#111827" stroke-width="2.5"/>
+<rect x="330" y="130" width="70" height="20" rx="5" fill="#1f2937"/><text x="365" y="144" font-size="12" text-anchor="middle" fill="#f9fafb" font-weight="bold">GND</text>
+<text x="170" y="168" font-size="12" text-anchor="end" fill="#111827" font-weight="bold">SDA</text>
+<polyline points="180,164 330,164" fill="none" stroke="#15803d" stroke-width="2.5"/>
+<rect x="330" y="154" width="70" height="20" rx="5" fill="#1f2937"/><text x="365" y="168" font-size="12" text-anchor="middle" fill="#f9fafb" font-weight="bold">D21</text>
+<text x="170" y="192" font-size="12" text-anchor="end" fill="#111827" font-weight="bold">SCL</text>
+<polyline points="180,188 330,188" fill="none" stroke="#15803d" stroke-width="2.5"/>
+<rect x="330" y="178" width="70" height="20" rx="5" fill="#1f2937"/><text x="365" y="192" font-size="12" text-anchor="middle" fill="#f9fafb" font-weight="bold">D22</text>
+<text x="240" y="222" font-size="12" text-anchor="middle" fill="#4b5563">SQW e 32K ficam soltos · CR2032: tire o resistor de carga</text>
+</g>
+</svg>

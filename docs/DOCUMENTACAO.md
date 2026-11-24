@@ -92,34 +92,12 @@ As prévias 3D reais do modelo estão em `cad/preview/` (ver seção 8.10).
 
 ## 4. Lista de materiais (BOM) do MVP
 
-| Item | Qtd | Função | Observações |
-|---|---|---|---|
-| ESP32 DevKit (WROOM-32), **30 pinos, USB-C** | 1 (2 se quiser reserva) | Controle, Wi-Fi, BLE | Anúncio visto: R$ 43,89, 4 MB flash, 520 KB SRAM. Número de pinos (30) **inferido da foto** (15 por lado) |
-| Módulo RTC DS3231 | 1 | Hora precisa sem internet | Pode vir com CR2032 ou não |
-| Reed switch | 7 (comprar 9–10) | Detecta tampa aberta | Do anúncio: vidro 14 × 2,2 mm, comprimento total 45 mm, normalmente aberto, 10–20 AT de sensibilidade (pull-in), drop-out mín. 5 AT, 100k ciclos. O vidro quebra ao dobrar o terminal |
-| Ímã neodímio disco **5 × 1 mm** | 7 (kit de 10) | Aciona o reed | Anúncio visto: kit de 10 por R$ 18,09 (promoção na época). Se o reed falhar, empilhar 2 (5 × 2 mm) |
-| LED | 7 | Indicador do dia | Já possui. **Tamanho não medido** (3 mm ou 5 mm) |
-| Resistor 220–330 Ω | 7 | Limitar corrente dos LEDs | |
-| ~~74HC595~~ | 0 | — | Não é mais usado: LEDs ligados direto no ESP32 (o usuário não tem o 595; o CD4511 que ele tem é decodificador de 7 segmentos e não acende um LED por vez) |
-| ~~Resistor 10 kΩ~~ | 0 | — | Não precisa mais (desde o firmware 0.2.1 todas as entradas usam o pull-up interno) |
-| Buzzer ativo 5 V | 1 | Alarme sonoro | Acionar via transistor |
-| Transistor NPN (BC547 ou 2N2222) + resistor 1 kΩ | 1 + 1 | Aciona o buzzer | |
-| Botão de pressão pequeno | 1 | Silenciar o alarme | Tátil de placa provavelmente. Para o idoso, um botão arcade grande seria melhor (evolução) |
-| Fonte USB 5 V / 1 A + cabo USB-C | 1 | Alimentação | |
-| Protoboard 830 pontos, jumpers | – | Protótipo | |
-| Placa perfurada ou PCB | – | Versão final soldada | |
-| Fio fino 26–28 AWG, conectores (borne KF301, JST ou barra de pinos) | – | Ligação dos reeds e LEDs | |
-| Solda, termorretrátil | – | | |
-| ~~Parafusos M3~~ | 0 | — | Não são mais usados: a v2 do modelo fecha só por encaixe |
-| Filamento 1,75 mm (PLA ou PETG), pedaço de ~152 mm | – | Pino da dobradiça | Usar um trecho do próprio filamento da impressora |
-| CR2032 | 1 | Bateria do RTC | Atenção: o módulo ZS-042 tem circuito de carga. Com CR2032 (não recarregável), remover o diodo/resistor de carga ou usar LIR2032 |
-| Multímetro | opcional | Testes | |
+A lista atual (o que comprar, quantidades e o que não é mais usado) está em
+[COMPONENTES.md](COMPONENTES.md). Origem das medidas usadas no modelo 3D: seção 8.2.
 
 Alternativa ao reed citada: sensor Hall A3144 ou micro switch (fim de curso). O reed é mais simples
 de embutir na peça impressa; o micro switch é mais robusto.
 
-**Status de compra**: o usuário compartilhou capturas de anúncios do reed, do ímã e do ESP32.
-Não foi confirmado que comprou.
 
 ---
 
@@ -141,7 +119,7 @@ Na 0.2.1 (foto da placa) os pinos foram trocados para **não precisar de nenhum 
 GPIO 36 sem o resistor de 10 kΩ fica flutuando e o firmware pode "ver" o botão segurado 10 s e apagar o Wi-Fi
 (provável causa do Wi-Fi perdido no primeiro teste; não confirmado pelo Monitor Serial).
 
-### 5.1 Mapeamento sugerido (PROPOSTO)
+### 5.1 Mapeamento (em uso no firmware 0.2.1; diagramas em [LIGACOES.md](LIGACOES.md))
 Índice do dia 0 = Domingo … 6 = Sábado. `REED_PINS[i]` e `LED_PINS[i]` correspondem ao mesmo dia.
 ```cpp
 const uint8_t LED_PINS[7]  = {13, 14, 27, 16, 17, 18, 19};

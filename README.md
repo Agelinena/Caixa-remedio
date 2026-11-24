@@ -6,12 +6,38 @@ Projeto final da cadeira de IoT.
 
 > É um **lembrete**, não um dispositivo médico.
 
+![Pinagem do ESP32](docs/img/pinagem-esp32.svg)
+
+## Comece aqui
+
+| Para… | Leia |
+|---|---|
+| Saber o que comprar | [docs/COMPONENTES.md](docs/COMPONENTES.md) |
+| Ligar tudo no ESP32 (pinagem, diagramas, ordem de teste) | [docs/LIGACOES.md](docs/LIGACOES.md) |
+| Gravar o firmware, instalar o app, primeiro uso, botão | [docs/GRAVAR-E-USAR.md](docs/GRAVAR-E-USAR.md) |
+| Imprimir e montar a caixa, ajustar os encaixes | [docs/MONTAGEM-CAIXA.md](docs/MONTAGEM-CAIXA.md) |
+| Entender as decisões, a máquina de estados, a API e o modelo 3D a fundo | [docs/DOCUMENTACAO.md](docs/DOCUMENTACAO.md) |
+
+Versões atuais: **firmware 0.2.1** e **app 0.2.0** (arquivos prontos em **Releases**, à direita no GitHub).
+
+### Estado
+
+| Parte | Situação |
+|---|---|
+| Firmware | compila no GitHub Actions; a 0.2.0 rodou na placa (Wi-Fi configurado pelo app); a 0.2.1 e os componentes ligados ainda não foram testados |
+| App Android | compila no GitHub Actions; configuração do Wi-Fi usada com a placa; agenda, alarme e histórico ainda não testados |
+| Caixa 3D | v2 impressa e aprovada; v3 (reed deitado, dobradiça de encaixe) ainda não impressa |
+| Montagem completa | não testada |
+
+### Pastas
+
 | Pasta | O que tem |
 |---|---|
-| `cad/` | Modelo 3D (OpenSCAD) e STLs prontos para imprimir, sem parafusos |
-| `firmware/` | Programa do ESP32 (PlatformIO) |
+| `firmware/CaixaRemedios/` | Programa do ESP32 (abre no Arduino IDE; também compila com PlatformIO) |
 | `app/` | App Android (Flutter) |
-| `docs/DOCUMENTACAO.md` | Documentação completa: decisões, pinagem, hardware, modelo 3D |
+| `cad/` | Modelo 3D (OpenSCAD), STLs prontos e imagens de prévia |
+| `docs/` | Guias acima; `docs/img/` tem os diagramas e, em `docs/img/fonte/`, os scripts que os geram |
+| `.github/workflows/` | Compilação automática do firmware e do APK |
 
 ## Como funciona
 
@@ -55,37 +81,11 @@ Projeto final da cadeira de IoT.
 
 ## Primeiro uso
 
-1. Grave o firmware (abaixo) e ligue a caixa.
-2. Instale o app. No celular, conecte na rede **CaixaRemedios-XXXX** (senha `remedios`; a luz do meio pisca).
-3. No app, toque em **Procurar caixa**: escolha o Wi-Fi da casa e digite a senha ali mesmo.
-4. Quando o app pedir, volte o celular para o Wi-Fi da casa e toque em **Concluir**.
-5. Na aba **Agenda**, cadastre os remédios e marque os dias e horários. Toque em **Gravar na caixa**.
-
-## Firmware
-
-```bash
-pip install platformio
-pio run -d firmware -t upload     # grava pelo USB
-pio device monitor -d firmware    # mostra o log
-```
-
-O GitHub Actions também compila e deixa o `.bin` em **Actions → Firmware ESP32 → Artifacts**.
-
-## App
-
-O GitHub Actions gera o APK a cada mudança em `app/`: **Actions → App Android → Artifacts**.
-Criando uma tag `app-v0.1.0`, o APK vai para a página **Releases**.
-
-Secrets necessários para assinar o APK (sem eles sai com chave de debug):
-`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`.
-
-Para compilar localmente:
-```bash
-cd app
-flutter create --platforms=android --org br.caixaremedios --project-name caixa_remedios .
-cp -r android_extra/. android/
-flutter run
-```
+1. Grave o firmware e instale o app ([guia](docs/GRAVAR-E-USAR.md)).
+2. Ligue a caixa: a luz do meio pisca. No celular, entre na rede **CaixaRemedios-XXXX** (senha `remedios`).
+3. No app, toque em **Procurar caixa**, escolha o Wi-Fi da casa e digite a senha ali mesmo.
+4. Volte o celular para o Wi-Fi da casa e toque em **Concluir**.
+5. Na aba **Agenda**, cadastre os remédios e horários e toque em **Gravar na caixa**.
 
 ## API da caixa (porta 8080)
 

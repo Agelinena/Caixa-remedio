@@ -23,6 +23,8 @@ modelo 3D, máquina de estados, arquitetura e pendências.
 ```
 CLAUDE.md
 docs/DOCUMENTACAO.md          documentação completa (fonte da verdade)
+docs/COMPONENTES.md, LIGACOES.md, GRAVAR-E-USAR.md, MONTAGEM-CAIXA.md   guias para o grupo
+docs/img/                     diagramas SVG (pinagem, ligações); fonte/ tem os geradores (node)
 cad/caixa_remedios.scad       modelo 3D paramétrico v3 (OpenSCAD 2021.01)
 cad/stl/                      STLs gerados (corpo, base, 7 tampas, 3 peças de teste de 1 dia)
 cad/preview/                  prévias (montada, aberta, interior, tampas, componentes, corte do reed)
@@ -47,8 +49,8 @@ openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"'  cad/caixa_reme
 ```
 
 ## Próximas tarefas sugeridas (ordem)
-1. Firmware do MVP (máquina de estados, leitura dos reeds, LEDs direto nos GPIOs, RTC, buzzer, botão).
-2. Diagrama de ligações (esquema elétrico) a partir da pinagem.
-3. Persistência da agenda (NVS) e sincronização com Firebase.
-4. App (agenda, histórico, notificações, cuidador).
-5. Modelo 3D: v3 gerada em 2026-11-18 a partir da impressão da v2; imprimir o teste de 1 dia da v3 e ajustar (seção 8.5).
+1. Testar o firmware 0.2.1 na protoboard com todos os componentes (ordem em docs/LIGACOES.md).
+2. Testar o fluxo de Wi-Fi pelo app 0.2.0 e a agenda com a caixa.
+3. Medir a posição do ímã no reed (`mag_dx`) e o ESP32 real; imprimir o teste de 1 dia da v3.
+4. Imprimir a caixa inteira e montar.
+5. Ao mudar pinagem ou montagem: atualizar pins.h, docs/DOCUMENTACAO.md (seção 5), docs/LIGACOES.md e os diagramas (docs/img/fonte/).
