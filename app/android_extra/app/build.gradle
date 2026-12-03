@@ -14,7 +14,7 @@ if (keyFile.exists()) {
 }
 
 android {
-    namespace = "br.caixaremedios.caixa_remedios"
+    namespace = "com.bergadose.app"
     compileSdk = 35
     ndkVersion = flutter.ndkVersion
 
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "br.caixaremedios.caixa_remedios"
+        applicationId = "com.bergadose.app"
         minSdk = 23
         targetSdk = 35
         versionCode = flutter.versionCode

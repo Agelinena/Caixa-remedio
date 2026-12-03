@@ -9,7 +9,7 @@
    Gerenciador de Placas* → instalar **esp32** (Espressif Systems).
 2. **Bibliotecas** (*Ferramentas → Gerenciar Bibliotecas*): **RTClib** (Adafruit, aceite as dependências) e
    **ArduinoJson** (Benoit Blanchon, versão **7.x**).
-3. Abra [`firmware/CaixaRemedios/CaixaRemedios.ino`](../firmware/CaixaRemedios/CaixaRemedios.ino). O código
+3. Abra [`firmware/Bergadose/Bergadose.ino`](../firmware/Bergadose/Bergadose.ino). O código
    fica nas abas **main.cpp** (tudo) e **pins.h** (pinagem); o `.ino` é quase vazio de propósito.
 4. Em *Ferramentas*:
 
@@ -22,7 +22,7 @@
    | Porta | a COM / `/dev/ttyUSB0` do ESP32 |
 
 5. **Carregar** (seta →). Se parar em `Connecting....`, segure o botão **BOOT** da placa até começar a gravar.
-6. **Monitor Serial** a **115200**, aperte **EN**: aparece `Caixa de remedios - firmware 0.2.1`.
+6. **Monitor Serial** a **115200**, aperte **EN**: aparece `Bergadose - firmware 0.3.0`.
 
 O PC não vê a placa? Use um cabo USB-C que passe dados e instale o driver **CP210x** (Silicon Labs).
 
@@ -61,7 +61,7 @@ Baixe o APK da última release `app-v...` em **Releases** e instale no celular (
 ## 3. Primeiro uso
 
 1. Ligue a caixa. Sem Wi-Fi configurado, **o LED do meio (quarta) pisca devagar**.
-2. Nas configurações do celular, entre na rede **CaixaRemedios-XXXX**, senha **`remedios`**. Se o Android
+2. Nas configurações do celular, entre na rede **Bergadose-XXXX**, senha **`bergadose`**. Se o Android
    avisar que a rede não tem internet, escolha continuar conectado.
 3. No app, toque em **Procurar caixa**. Ele abre a tela **Wi-Fi da caixa**: escolha o Wi-Fi da casa
    (só 2,4 GHz) e digite a senha. A caixa testa a senha antes de salvar.
@@ -80,7 +80,7 @@ Baixe o APK da última release `app-v...` em **Releases** e instale no celular (
 
 O botão só passa a valer 2 s depois de ligar e de estar solto (proteção contra fio solto).
 
-**Trocar o Wi-Fi:** segure 10 s, entre na rede `CaixaRemedios-XXXX` e, no app, *Ajustes → Trocar o Wi-Fi da caixa*.
+**Trocar o Wi-Fi:** segure 10 s, entre na rede `Bergadose-XXXX` e, no app, *Ajustes → Trocar o Wi-Fi da caixa*.
 
 ## 5. O que fica guardado
 
@@ -91,16 +91,29 @@ O botão só passa a valer 2 s depois de ligar e de estar solto (proteção cont
 
 ## 6. Para quem vai mexer no código
 
-- Firmware: [`firmware/CaixaRemedios/main.cpp`](../firmware/CaixaRemedios/main.cpp); pinos em
-  [`pins.h`](../firmware/CaixaRemedios/pins.h). Detalhes (máquina de estados, API, dados) em
+- Firmware: [`firmware/Bergadose/main.cpp`](../firmware/Bergadose/main.cpp); pinos em
+  [`pins.h`](../firmware/Bergadose/pins.h). Detalhes (máquina de estados, API, dados) em
   [DOCUMENTACAO.md](DOCUMENTACAO.md), seções 5 e 6, e a lista de rotas da API no [README](../README.md#api-da-caixa-porta-8080).
 - App: Flutter em [`app/lib/`](../app/lib/). Para compilar localmente:
   ```bash
   cd app
-  flutter create --platforms=android --org br.caixaremedios --project-name caixa_remedios .
+  flutter create --platforms=android --org com.bergadose --project-name bergadose .
   cp -r android_extra/. android/
   flutter run
   ```
 - **GitHub Actions** compila o firmware e o APK a cada push em `firmware/` ou `app/` (aba *Actions → Artifacts*).
   Uma tag `fw-vX.Y.Z` ou `app-vX.Y.Z` publica em **Releases**. Sem os secrets de assinatura
   (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`), o APK sai com chave de debug.
+
+## Vindo da versão antiga ("Caixa de remédios", até 0.2.1)
+
+Na 0.3.0 o projeto passou a se chamar **Bergadose**. O que muda para quem já usava:
+
+- **App:** o APK novo é **outro app** (`com.bergadose.app`). Desinstale o antigo ("Caixa de remédios"),
+  instale o novo e conecte de novo.
+- **Firmware:** regravar a 0.3.0 **não apaga** o Wi-Fi, a agenda nem o pareamento (a área guardada na
+  placa continua a mesma). Como o app novo não tem o pareamento antigo, segure o botão da caixa por
+  **3 s** (as luzes correm) e toque em **Conectar** no app.
+- **Rede de configuração:** agora é **Bergadose-XXXX**, senha **`bergadose`** (antes CaixaRemedios-XXXX,
+  senha `remedios`).
+- O app novo ainda reconhece placas com o firmware antigo, mas atualize as duas coisas juntas.

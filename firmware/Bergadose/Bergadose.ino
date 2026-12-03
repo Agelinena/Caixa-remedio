@@ -1,4 +1,4 @@
-// Caixa de remedios inteligente - firmware do ESP32
+// Bergadose - caixa de remedios inteligente - firmware do ESP32
 //
 // O codigo fica em main.cpp (aba ao lado) e a pinagem em pins.h.
 // Este arquivo existe so para o Arduino IDE reconhecer a pasta como sketch;

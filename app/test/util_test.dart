@@ -1,4 +1,4 @@
-import 'package:caixa_remedios/util.dart';
+import 'package:bergadose/util.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

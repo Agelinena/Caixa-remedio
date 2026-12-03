@@ -1,5 +1,5 @@
 // Primeira tela: achar a caixa e conectar o app a ela. Se a caixa ainda não tem
-// Wi-Fi (rede "CaixaRemedios-XXXX"), o Wi-Fi da casa é configurado aqui no app.
+// Wi-Fi (rede "Bergadose-XXXX"), o Wi-Fi da casa é configurado aqui no app.
 import 'package:flutter/material.dart';
 
 import 'api.dart';
@@ -40,7 +40,7 @@ class _TelaConectarState extends State<TelaConectar> {
       _buscando = false;
       _achadas = r;
       if (r.isEmpty) {
-        _msg = 'Nenhuma caixa encontrada. Caixa nova: entre na rede "CaixaRemedios-..." (senha remedios). '
+        _msg = 'Nenhuma caixa encontrada. Caixa nova: entre na rede "Bergadose-..." (senha bergadose). '
             'Caixa já configurada: deixe o celular no mesmo Wi-Fi que ela.';
       }
     });
@@ -108,7 +108,7 @@ class _TelaConectarState extends State<TelaConectar> {
           const Text('Primeira vez?', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           _passo('1', 'Ligue a caixa na tomada. Sem Wi-Fi configurado, a luz do meio fica piscando.'),
-          _passo('2', 'Nas configurações do celular, entre na rede Wi-Fi "CaixaRemedios-..." (senha: remedios). '
+          _passo('2', 'Nas configurações do celular, entre na rede Wi-Fi "Bergadose-..." (senha: bergadose). '
               'Se o Android avisar que a rede não tem internet, escolha continuar conectado.'),
           _passo('3', 'Volte aqui e toque em Procurar caixa. O Wi-Fi da sua casa é escolhido aqui mesmo, no app.'),
           const SizedBox(height: 8),
@@ -132,7 +132,7 @@ class _TelaConectarState extends State<TelaConectar> {
               margin: const EdgeInsets.only(top: 16),
               child: ListTile(
                 leading: const Icon(Icons.medication, size: 36),
-                title: Text('${c['nome'] ?? 'Caixa de remédios'}'),
+                title: Text('${c['nome'] ?? 'Bergadose'}'),
                 subtitle: Text('${c['host']}'),
                 trailing: FilledButton(
                   onPressed: _conectando ? null : () => _conectar('${c['host']}'),

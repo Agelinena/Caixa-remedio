@@ -40,7 +40,7 @@ for (const f of args) {
   }
   const buf = new ArrayBuffer(84 + tris.length * 50);
   const dv = new DataView(buf);
-  const cab = "Caixa de remedios - OpenSCAD -> STL binario";
+  const cab = "Bergadose - OpenSCAD -> STL binario";
   for (let i = 0; i < cab.length; i++) dv.setUint8(i, cab.charCodeAt(i));
   dv.setUint32(80, tris.length, true);
   let o = 84;

@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 
 const int portaApi = 8080;
 
-/// Endereço da caixa na rede dela mesma ("CaixaRemedios-XXXX").
+/// Endereço da caixa na rede dela mesma ("Bergadose-XXXX").
 const String ipRedeCaixa = '192.168.4.1';
 
 class ApiException implements Exception {
@@ -58,7 +58,7 @@ class BoxApi {
   static Future<Map<String, dynamic>?> sondar(String host, {int ms = 900}) async {
     try {
       final j = await _chama('GET', host, '/api/info', limite: Duration(milliseconds: ms));
-      if (j is Map && j['caixa_remedios'] == true) {
+      if (j is Map && (j['bergadose'] == true || j['caixa_remedios'] == true)) { // caixa_remedios = firmware até 0.2.1
         final m = Map<String, dynamic>.from(j);
         m['host'] = host;
         return m;

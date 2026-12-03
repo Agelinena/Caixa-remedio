@@ -1,6 +1,6 @@
 # Imprimir e montar a caixa (modelo 3D v3)
 
-O modelo é paramétrico, em OpenSCAD: [`cad/caixa_remedios.scad`](../cad/caixa_remedios.scad). Os STLs prontos
+O modelo é paramétrico, em OpenSCAD: [`cad/bergadose.scad`](../cad/bergadose.scad). Os STLs prontos
 estão em [`cad/stl/`](../cad/stl/). Detalhes de cada medida e parâmetro em [DOCUMENTACAO.md](DOCUMENTACAO.md),
 seção 8.
 
@@ -61,7 +61,7 @@ para a ponta. Anote a quantos mm do centro ele fecha firme e ponha esse valor em
 
 ## Ajustes finos
 
-Mude no topo de `cad/caixa_remedios.scad` e gere de novo (abaixo).
+Mude no topo de `cad/bergadose.scad` e gere de novo (abaixo).
 
 | Problema | Parâmetro |
 |---|---|
@@ -77,12 +77,12 @@ Mude no topo de `cad/caixa_remedios.scad` e gere de novo (abaixo).
 Precisa do [OpenSCAD 2021.01](https://openscad.org/downloads.html).
 
 ```bash
-openscad -o cad/stl/caixa_corpo.stl      -D 'part="body"' cad/caixa_remedios.scad
-openscad -o cad/stl/caixa_base.stl       -D 'part="base"' cad/caixa_remedios.scad
-openscad -o cad/stl/caixa_tampas_x7.stl  -D 'part="lids"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_corpo_1dia.stl -D n=1 -D 'part="body"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_tampa_1dia.stl -D n=1 -D 'part="lid1"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"' cad/caixa_remedios.scad
+openscad -o cad/stl/caixa_corpo.stl      -D 'part="body"' cad/bergadose.scad
+openscad -o cad/stl/caixa_base.stl       -D 'part="base"' cad/bergadose.scad
+openscad -o cad/stl/caixa_tampas_x7.stl  -D 'part="lids"' cad/bergadose.scad
+openscad -o cad/stl/teste_corpo_1dia.stl -D n=1 -D 'part="body"' cad/bergadose.scad
+openscad -o cad/stl/teste_tampa_1dia.stl -D n=1 -D 'part="lid1"' cad/bergadose.scad
+openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"' cad/bergadose.scad
 node cad/stl_binario.js cad/stl/*.stl    # STL binário (o Creality Print recusa o de texto)
 ```
 

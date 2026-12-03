@@ -43,8 +43,9 @@ jobs:
 
       - name: Gerar a pasta android
         run: |
-          flutter create --platforms=android --org br.caixaremedios --project-name caixa_remedios .
+          flutter create --platforms=android --org com.bergadose --project-name bergadose .
           rm -f test/widget_test.dart
+          rm -rf android/app/src/main/kotlin   # a MainActivity (com o canal caixa/rede) vem do android_extra
           cp -r android_extra/. android/
           # Versões novas do Gradle/AGP/Kotlin (os plugins atuais pedem)
           sed -i -E 's/(id "com.android.application" version )"[^"]+"/\1"8.7.3"/' android/settings.gradle
@@ -76,15 +77,15 @@ jobs:
         run: |
           VERSAO=$(grep '^version:' pubspec.yaml | sed -E 's/version: *([^+]+).*/\1/')
           flutter build apk --release --build-number=${{ github.run_number }} --build-name="$VERSAO"
-          cp build/app/outputs/flutter-apk/app-release.apk "build/caixa-remedios-$VERSAO-${{ github.run_number }}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "build/bergadose-$VERSAO-${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: caixa-remedios-apk
-          path: app/build/caixa-remedios-*.apk
+          name: bergadose-apk
+          path: app/build/bergadose-*.apk
 
       - name: Publicar release
         if: startsWith(github.ref, 'refs/tags/app-v')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/caixa-remedios-*.apk
+          files: app/build/bergadose-*.apk

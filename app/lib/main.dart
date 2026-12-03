@@ -1,4 +1,4 @@
-// App da caixa de remédios inteligente.
+// App da Bergadose, caixa de remédios inteligente.
 // É um lembrete, não um dispositivo médico.
 import 'dart:async';
 
@@ -30,7 +30,7 @@ class CaixaApp extends StatelessWidget {
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00796B)),
     );
     return MaterialApp(
-      title: 'Caixa de remédios',
+      title: 'Bergadose',
       debugShowCheckedModeBanner: false,
       theme: base.copyWith(
         // Letras maiores: o app é para quem tem dificuldade de leitura.

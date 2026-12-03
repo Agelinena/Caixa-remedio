@@ -1,5 +1,5 @@
 // Configura o Wi-Fi da casa na caixa, com o celular conectado na rede da
-// própria caixa ("CaixaRemedios-XXXX"). Nada de página no navegador.
+// própria caixa ("Bergadose-XXXX"). Nada de página no navegador.
 //
 // Fluxo: lista as redes que a caixa enxerga -> pessoa escolhe e digita a senha
 // -> caixa testa a senha (só salva se conectar) -> celular volta para o Wi-Fi
@@ -63,7 +63,7 @@ class _TelaWifiState extends State<TelaWifi> {
       if (r.isEmpty) setState(() => _msg = 'A caixa não encontrou nenhuma rede. Toque em "Procurar de novo".');
     } catch (_) {
       if (!mounted) return;
-      setState(() => _msg = 'Não consegui falar com a caixa. Confira se o celular continua na rede "CaixaRemedios-...".');
+      setState(() => _msg = 'Não consegui falar com a caixa. Confira se o celular continua na rede "Bergadose-...".');
     }
     if (mounted) setState(() => _carregando = false);
   }
@@ -275,7 +275,7 @@ class _TelaWifiState extends State<TelaWifi> {
                 ? 'Agora volte o celular para o Wi-Fi da casa ("$_ssid") nas configurações do Android e toque em Concluir.'
                 : 'Isso acontece quando a caixa troca de canal para entrar no Wi-Fi. Volte o celular para o Wi-Fi da casa '
                     '("$_ssid") e toque em Concluir. Se a caixa não aparecer, a senha pode estar errada: entre de novo '
-                    'na rede "CaixaRemedios-..." e repita.',
+                    'na rede "Bergadose-..." e repita.',
             style: const TextStyle(fontSize: 17),
           ),
           if (_msg != null) _cartaoMsg(_msg!),

@@ -79,5 +79,5 @@ s += painel(5, "RTC DS3231 (1×)", "Guarda a hora sem internet", c6);
 const H = 70 + 3 * (PH + G) + 10;
 const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial, Helvetica, sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-${t(W / 2, 34, "Como ligar cada componente no ESP32", { size: 22, b: 1 })}${t(W / 2, 56, "Todos os GND vão no GND do ESP32 · nenhum resistor de pull-up · firmware 0.2.1", { size: 14, c: "#374151" })}${s}</svg>\n`;
+${t(W / 2, 34, "Como ligar cada componente no ESP32", { size: 22, b: 1 })}${t(W / 2, 56, "Todos os GND vão no GND do ESP32 · nenhum resistor de pull-up · firmware 0.3.0", { size: 14, c: "#374151" })}${s}</svg>\n`;
 writeFileSync(process.argv[2], out);

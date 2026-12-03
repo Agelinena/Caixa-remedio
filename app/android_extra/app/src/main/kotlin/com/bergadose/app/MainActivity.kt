@@ -1,4 +1,4 @@
-package br.caixaremedios.caixa_remedios
+package com.bergadose.app
 
 import android.content.Context
 import android.net.ConnectivityManager

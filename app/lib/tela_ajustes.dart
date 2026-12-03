@@ -168,7 +168,7 @@ class TelaAjustes extends StatelessWidget {
               leading: const Icon(Icons.wifi),
               title: const Text('Trocar o Wi-Fi da caixa'),
               subtitle: const Text('1) Segure o botão da caixa por 10 segundos (um bipe longo) e solte. '
-                  '2) Entre no Wi-Fi "CaixaRemedios-..." (senha remedios). 3) Toque aqui. A agenda não se perde.'),
+                  '2) Entre no Wi-Fi "Bergadose-..." (senha bergadose). 3) Toque aqui. A agenda não se perde.'),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TelaConectar())),
             ),
             ListTile(

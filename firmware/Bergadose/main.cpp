@@ -1,9 +1,9 @@
 // =====================================================================
-//  Caixa de remedios inteligente - firmware do ESP32 (MVP, 7 dias)
+//  Bergadose - caixa de remedios inteligente - firmware do ESP32 (MVP, 7 dias)
 //
 //  - Funciona sozinha: agenda, alarme, LEDs e historico nao dependem de rede.
-//  - Wi-Fi: sem Wi-Fi salvo, cria a rede "CaixaRemedios-XXXX" (senha
-//    "remedios"); o app entra nela e configura o Wi-Fi da casa pela API.
+//  - Wi-Fi: sem Wi-Fi salvo, cria a rede "Bergadose-XXXX" (senha
+//    "bergadose"); o app entra nela e configura o Wi-Fi da casa pela API.
 //  - Wi-Fi, pareamento, agenda e estado do dia ficam na NVS: sobrevivem a
 //    regravacoes do firmware (so o botao apaga). Historico no LittleFS.
 //  - API HTTP na porta 8080 para o app (cabecalho X-Token).
@@ -30,14 +30,14 @@
 #include <vector>
 #include "pins.h"
 
-#define FW_VERSION "0.2.1"
-static const char* AP_SENHA   = "remedios";          // senha da rede de configuracao (min. 8)
+#define FW_VERSION "0.3.0"
+static const char* AP_SENHA   = "bergadose";          // senha da rede de configuracao (min. 8)
 static const char* ARQ_CFG    = "/config.json";      // so para migrar da 0.1 (agora a agenda fica na NVS)
 static const char* ARQ_EV     = "/eventos.jsonl";
 static const char* ARQ_EV_OLD = "/eventos.old";
 static const uint16_t PORTA_API = 8080;
 
-static const char* CFG_PADRAO = R"({"nome":"Caixa de remédios","paciente":"","remedios":[],
+static const char* CFG_PADRAO = R"({"nome":"Bergadose","paciente":"","remedios":[],
 "dias":[{"ativo":false,"hora":"08:00","remedios":[]},{"ativo":false,"hora":"08:00","remedios":[]},
 {"ativo":false,"hora":"08:00","remedios":[]},{"ativo":false,"hora":"08:00","remedios":[]},
 {"ativo":false,"hora":"08:00","remedios":[]},{"ativo":false,"hora":"08:00","remedios":[]},
@@ -69,7 +69,7 @@ String apNome, chipId, token;
 
 // Wi-Fi: credenciais salvas por nos na NVS (WiFi.persistent(false))
 String wSsid, wSenha;
-bool modoConfig = false;                    // rede "CaixaRemedios-XXXX" no ar
+bool modoConfig = false;                    // rede "Bergadose-XXXX" no ar
 uint32_t apDesligarEm = 0;
 enum Tentativa : uint8_t { T_NADA, T_CONECTANDO, T_OK, T_FALHOU };
 static const char* TENT_TXT[] = {"nada", "conectando", "ok", "falhou"};
@@ -211,7 +211,7 @@ void carregaHoje() {
 }
 
 void aplicaCfg(JsonDocument& d) {
-  cfg.nome = d["nome"] | "Caixa de remédios";
+  cfg.nome = d["nome"] | "Bergadose";
   cfg.paciente = d["paciente"] | "";
   JsonArray a = d["dias"];
   for (uint8_t i = 0; i < N_DIAS; i++) {
@@ -490,7 +490,7 @@ bool autorizado() {
 
 void apiInfo() {
   JsonDocument d;
-  d["caixa_remedios"] = true;
+  d["bergadose"] = true;               // a busca do app procura por isto
   d["nome"] = cfg.nome;
   d["id"] = chipId;
   d["fw"] = FW_VERSION;
@@ -635,7 +635,7 @@ void apiTgTeste() {
   String tk = d["token"] | cfg.tgToken.c_str();
   String chat = d["chat"] | cfg.tgChat.c_str();
   if (tk.isEmpty() || chat.isEmpty()) { mandaErro(400, "falta token ou conversa"); return; }
-  if (telegramEnvia(tk, chat, "🔔 Teste da caixa de remédios: os avisos estão funcionando.")) mandaOk();
+  if (telegramEnvia(tk, chat, "🔔 Teste da Bergadose: os avisos estão funcionando.")) mandaOk();
   else mandaErro(502, "o Telegram recusou: confira o token e a conversa");
 }
 
@@ -752,7 +752,7 @@ void wifiSubiu() {
   Serial.printf("Wi-Fi ok: %s\n", WiFi.localIP().toString().c_str());
   if (!serverOn) apiInicio();
   MDNS.end();
-  if (MDNS.begin("caixa-remedios")) MDNS.addService("caixaremedios", "tcp", PORTA_API);
+  if (MDNS.begin("bergadose")) MDNS.addService("bergadose", "tcp", PORTA_API);
   configTime(0, 0, "pool.ntp.org", "time.google.com");
 }
 
@@ -842,15 +842,15 @@ void setup() {
   entradaComPullup(PIN_BOTAO);
 
   Serial.begin(115200);
-  Serial.printf("\nCaixa de remedios - firmware %s\n", FW_VERSION);
+  Serial.printf("\nBergadose - firmware %s\n", FW_VERSION);
 
   char id[7];
   snprintf(id, sizeof id, "%06X", (uint32_t)(ESP.getEfuseMac() >> 24) & 0xFFFFFF);
   chipId = id;
-  apNome = "CaixaRemedios-" + chipId.substring(2);
+  apNome = "Bergadose-" + chipId.substring(2);
 
   if (!LittleFS.begin(true)) Serial.println("LittleFS falhou");
-  prefs.begin("caixa", false);
+  prefs.begin("caixa", false);               // NAO renomear: e onde ficam Wi-Fi, agenda e pareamento
   token = prefs.getString("token", "");
 
   carregaCfg();

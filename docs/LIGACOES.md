@@ -1,7 +1,7 @@
 # Ligações (pinagem e como conectar tudo)
 
-Vale para o **firmware 0.2.1** e para a placa **ESP32 DevKit V1 de 30 pinos** (USB-C, CP2102). Se mudar
-algum pino, mude também em [`firmware/CaixaRemedios/pins.h`](../firmware/CaixaRemedios/pins.h) e nesta página.
+Vale para o **firmware 0.3.0** e para a placa **ESP32 DevKit V1 de 30 pinos** (USB-C, CP2102). Se mudar
+algum pino, mude também em [`firmware/Bergadose/pins.h`](../firmware/Bergadose/pins.h) e nesta página.
 
 > **Nada disso foi testado com todos os componentes juntos ainda.** Monte primeiro na protoboard, aos
 > poucos (ver [Ordem de montagem](#ordem-de-montagem-na-protoboard)).
@@ -60,8 +60,8 @@ algum pino, mude também em [`firmware/CaixaRemedios/pins.h`](../firmware/CaixaR
 
 Grave o firmware antes (ver [GRAVAR-E-USAR.md](GRAVAR-E-USAR.md)) e abra o **Monitor Serial a 115200**.
 
-1. **Só o ESP32** ligado no USB. No Monitor Serial deve aparecer `Caixa de remedios - firmware 0.2.1`,
-   `Modo configuracao: rede 'CaixaRemedios-XXXX'` e, depois de 2 s, `Botao pronto`.
+1. **Só o ESP32** ligado no USB. No Monitor Serial deve aparecer `Bergadose - firmware 0.3.0`,
+   `Modo configuracao: rede 'Bergadose-XXXX'` e, depois de 2 s, `Botao pronto`.
 2. **1 LED** (D13 → 330 Ω → LED → GND). Pelo app, em Ajustes → **Testar luzes e som**, ele acende.
 3. **Os 7 LEDs.** O mesmo teste acende um por um, de domingo a sábado.
 4. **Buzzer** no D4. O teste também apita.

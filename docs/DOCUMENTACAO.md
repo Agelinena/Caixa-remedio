@@ -1,6 +1,6 @@
-# Documentação do projeto: Caixa de remédios inteligente (IoT)
+# Documentação do projeto: Bergadose — caixa de remédios inteligente (IoT)
 
-Versão do documento: 1.2 · Estado: **modelo 3D v2 impresso; v3 (dobradiça de encaixe, reed deitado) gerada; eletrônica não testada em hardware**
+Versão do documento: 1.3 · Nome do projeto: **Bergadose** (até a 0.2.1: "Caixa de remédios") · Estado: **modelo 3D v2 impresso; v3 (dobradiça de encaixe, reed deitado) gerada; eletrônica não testada em hardware**
 
 Legenda usada ao longo do texto:
 - **DECIDIDO**: o usuário aprovou ou escolheu.
@@ -75,7 +75,7 @@ As prévias 3D reais do modelo estão em `cad/preview/` (ver seção 8.10).
 - **Caixa (firmware)**: decide tudo sozinha. Lê reeds, aciona LEDs e buzzer, lê o botão, guarda Wi-Fi, pareamento,
   agenda e estado do dia na NVS (sobrevivem a regravações do firmware; só o botão apaga), usa o RTC para manter a hora **sem internet** e acerta pelo NTP
   quando há Wi-Fi. O histórico fica na própria caixa.
-- **Comunicação**: sem Wi-Fi salvo, a caixa cria a rede "CaixaRemedios-XXXX" (senha `remedios`); o celular
+- **Comunicação**: sem Wi-Fi salvo, a caixa cria a rede "Bergadose-XXXX" (senha `bergadose`); o celular
   entra nela e o **próprio app** lista as redes que a caixa enxerga e envia o Wi-Fi da casa (sem página no
   navegador; desde a 0.2.0, sem WiFiManager). Depois o app acha a caixa
   varrendo a rede local e fala com uma API HTTP. **Não usa Firebase, MQTT nem BLE** (decisão 7):
@@ -119,7 +119,7 @@ Na 0.2.1 (foto da placa) os pinos foram trocados para **não precisar de nenhum 
 GPIO 36 sem o resistor de 10 kΩ fica flutuando e o firmware pode "ver" o botão segurado 10 s e apagar o Wi-Fi
 (provável causa do Wi-Fi perdido no primeiro teste; não confirmado pelo Monitor Serial).
 
-### 5.1 Mapeamento (em uso no firmware 0.2.1; diagramas em [LIGACOES.md](LIGACOES.md))
+### 5.1 Mapeamento (em uso no firmware 0.3.0; diagramas em [LIGACOES.md](LIGACOES.md))
 Índice do dia 0 = Domingo … 6 = Sábado. `REED_PINS[i]` e `LED_PINS[i]` correspondem ao mesmo dia.
 ```cpp
 const uint8_t LED_PINS[7]  = {13, 14, 27, 16, 17, 18, 19};
@@ -147,10 +147,10 @@ const uint8_t REED_PINS[7] = {23, 25, 26, 32, 33, 5, 15};
 
 ## 6. Firmware (ESCRITO em `firmware/` — não compilado localmente, não testado em hardware)
 
-Pasta de sketch `firmware/CaixaRemedios/`, que abre direto no **Arduino IDE** e é a mesma que o PlatformIO
+Pasta de sketch `firmware/Bergadose/`, que abre direto no **Arduino IDE** e é a mesma que o PlatformIO
 (GitHub Actions) compila. Placa `esp32dev`, bibliotecas `RTClib` e `ArduinoJson 7`.
-Código em `firmware/CaixaRemedios/main.cpp`; pinos em `firmware/CaixaRemedios/pins.h` (cópia da seção 5);
-`CaixaRemedios.ino` é só o arquivo que o Arduino IDE exige.
+Código em `firmware/Bergadose/main.cpp`; pinos em `firmware/Bergadose/pins.h` (cópia da seção 5);
+`Bergadose.ino` é só o arquivo que o Arduino IDE exige.
 
 ### 6.1 Máquina de estados (uma dose por dia, MVP)
 | Estado | Entrada | Caixa | Avisos |
@@ -193,7 +193,7 @@ esptool, a menos que se use "Erase All Flash"/"Erase Flash"; também sobrevive �
 - NVS: token do app e estado do dia.
 
 ### 6.5 API
-Ver `README.md` (tabela de rotas). Porta 8080, mDNS `caixa-remedios.local`, cabeçalho `X-Token`.
+Ver `README.md` (tabela de rotas). Porta 8080, mDNS `bergadose.local`, cabeçalho `X-Token`.
 
 ### 6.6 Gravar pelo Arduino IDE
 1. **Pacote do ESP32**: Arquivo → Preferências → "URLs adicionais para Gerenciadores de Placas":
@@ -201,13 +201,13 @@ Ver `README.md` (tabela de rotas). Porta 8080, mDNS `caixa-remedios.local`, cabe
    Gerenciador de Placas → instalar **esp32** (Espressif Systems).
 2. **Bibliotecas** (Ferramentas → Gerenciar Bibliotecas): **RTClib** (Adafruit; aceitar as dependências),
    **ArduinoJson** (Benoit Blanchon, versão 7.x). (A WiFiManager não é mais usada.)
-3. Abrir `firmware/CaixaRemedios/CaixaRemedios.ino` (o `main.cpp` e o `pins.h` aparecem como abas).
+3. Abrir `firmware/Bergadose/Bergadose.ino` (o `main.cpp` e o `pins.h` aparecem como abas).
 4. Ferramentas: Placa **ESP32 Dev Module**; Partition Scheme **Minimal SPIFFS (1.9MB APP with OTA/190KB
    SPIFFS)** (o firmware tem ~1,1 MB no núcleo 2.x e fica maior no 3.x; o esquema padrão só tem 1,25 MB para o programa); **Erase All Flash Before Sketch Upload: Disabled** (senão apaga Wi-Fi e agenda); Upload Speed 921600 (cair para 115200 se
    der erro); Porta = COM do ESP32 (driver CH340 ou CP210x).
 5. Carregar (seta →). Se ficar em "Connecting....", segurar **BOOT** até começar a gravar.
 6. Monitor Serial a 115200 para ver as mensagens; depois configurar o Wi-Fi pela rede
-   "CaixaRemedios-XXXX" (seção 3).
+   "Bergadose-XXXX" (seção 3).
 
 Atenção: o Actions compila com o núcleo Arduino-ESP32 **2.0.17** (PlatformIO `espressif32@6.9.0`). O
 Arduino IDE instala o **3.x** por padrão; o código não usa APIs que mudaram (LEDC, timers), mas ainda não
@@ -218,7 +218,7 @@ foi compilado no 3.x. Se der erro, instalar a versão 2.0.17 do pacote esp32 no 
 ## 7. App (ESCRITO em `app/` — Flutter, Android; não compilado localmente)
 
 Telas (letras maiores, botões grandes, poucas opções por tela):
-1. **Conectar**: com o celular na rede "CaixaRemedios-...", o app acha a caixa em 192.168.4.1, pareia e
+1. **Conectar**: com o celular na rede "Bergadose-...", o app acha a caixa em 192.168.4.1, pareia e
    abre a tela **Wi-Fi da caixa** (redes que a caixa enxerga, senha, acompanhamento da conexão). Depois o
    celular volta ao Wi-Fi de casa e o app acha a caixa pelo `id`. Caixa já configurada: busca na rede local
    ou IP digitado. O app prende o tráfego ao Wi-Fi (`bindProcessToNetwork`, canal `caixa/rede` em
@@ -243,10 +243,10 @@ Se o endereço da caixa mudar (DHCP), o app procura de novo pelo identificador d
 
 ## 8. Modelo 3D (v3, tudo por encaixe — GERADO; a v2 foi impressa, a v3 ainda não)
 
-Arquivo-fonte: `cad/caixa_remedios.scad` (OpenSCAD 2021.01, paramétrico). Os STLs em `cad/stl/` são
+Arquivo-fonte: `cad/bergadose.scad` (OpenSCAD 2021.01, paramétrico). Os STLs em `cad/stl/` são
 gerados dele e convertidos para STL binário com `cad/stl_binario.js`. Versões anteriores ficam só como
-referência: v1 (parafusos) em `cad/caixa_remedios_v1.scad`, `cad/stl/v1/`, `cad/preview/v1/`;
-v2 (primeira impressão) em `cad/caixa_remedios_v2.scad`, `cad/stl/v2/`, `cad/preview/v2/`.
+referência: v1 (parafusos) em `cad/bergadose_v1.scad`, `cad/stl/v1/`, `cad/preview/v1/`;
+v2 (primeira impressão) em `cad/bergadose_v2.scad`, `cad/stl/v2/`, `cad/preview/v2/`.
 
 ### 8.1 O que mudou da v2 para a v3 (pedido do usuário depois de imprimir a v2, 2026-11-18)
 | Tema | v2 | v3 |
@@ -353,19 +353,19 @@ componentes), `previa_componentes_transparente.png`, `previa_corte_reed.png`, `p
 
 ### 8.10 Regenerar as peças e prévias
 ```bash
-openscad -o cad/stl/caixa_corpo.stl      -D 'part="body"' cad/caixa_remedios.scad
-openscad -o cad/stl/caixa_base.stl       -D 'part="base"' cad/caixa_remedios.scad
-openscad -o cad/stl/caixa_tampas_x7.stl  -D 'part="lids"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_corpo_1dia.stl -D n=1 -D 'part="body"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_tampa_1dia.stl -D n=1 -D 'part="lid1"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"' cad/caixa_remedios.scad
+openscad -o cad/stl/caixa_corpo.stl      -D 'part="body"' cad/bergadose.scad
+openscad -o cad/stl/caixa_base.stl       -D 'part="base"' cad/bergadose.scad
+openscad -o cad/stl/caixa_tampas_x7.stl  -D 'part="lids"' cad/bergadose.scad
+openscad -o cad/stl/teste_corpo_1dia.stl -D n=1 -D 'part="body"' cad/bergadose.scad
+openscad -o cad/stl/teste_tampa_1dia.stl -D n=1 -D 'part="lid1"' cad/bergadose.scad
+openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"' cad/bergadose.scad
 deno run --allow-read --allow-write cad/stl_binario.js cad/stl/*.stl
 # Conferência de colisão: o OpenSCAD deve responder "Current top level object is empty"
-openscad -o c.stl -D 'part="chk_lids"' cad/caixa_remedios.scad
-openscad -o c.stl -D 'part="chk_base"' cad/caixa_remedios.scad
-openscad -o c.stl -D 'part="chk_open"' -D ang=90 cad/caixa_remedios.scad
+openscad -o c.stl -D 'part="chk_lids"' cad/bergadose.scad
+openscad -o c.stl -D 'part="chk_base"' cad/bergadose.scad
+openscad -o c.stl -D 'part="chk_open"' -D ang=90 cad/bergadose.scad
 # Prévia dos componentes (vista de baixo)
-openscad -o cad/preview/previa_componentes_baixo.png -D 'part="components"' --imgsize=1800,1000 --viewall --autocenter --colorscheme=Tomorrow --camera=0,0,0,12,0,8,0 cad/caixa_remedios.scad
+openscad -o cad/preview/previa_componentes_baixo.png -D 'part="components"' --imgsize=1800,1000 --viewall --autocenter --colorscheme=Tomorrow --camera=0,0,0,12,0,8,0 cad/bergadose.scad
 ```
 Valores de `part`: `body`, `base`, `lids`, `lid1`, `assembly`, `open`, `components`, `ghost`,
 `comp_cut`, `cut`, `a_body`, `a_base`, `a_lids`, `a_lids_open`, `chk_lids`, `chk_open`, `chk_base`,
@@ -392,6 +392,7 @@ Valores de `part`: `body`, `base`, `lids`, `lid1`, `assembly`, `open`, `componen
 | 14 | Reed **deitado** no topo da parede frontal, sob a borda da tampa, colocado por cima; pernas por furos fechados dentro da parede (nada aberto na frente); ímã na tampa deslocado do centro (v3) | DECIDIDO (usuário: em pé o reed não funciona) |
 | 11 | Pinagem da seção 5 (corrige a lista anterior que conflitava com I2C) | PROPOSTO |
 | 12 | É lembrete, não dispositivo médico | DECIDIDO (aviso obrigatório) |
+| 16 | Nome **Bergadose** (padrão Berga- dos outros projetos do usuário); pacote Android `com.bergadose.app`; rede `Bergadose-XXXX` / senha `bergadose`; mDNS `bergadose.local`. O namespace da NVS continua `caixa` para não perder dados | DECIDIDO (2026-12-03) |
 
 ---
 

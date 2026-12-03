@@ -1,6 +1,6 @@
 # Componentes
 
-Lista do que precisa para montar **uma caixa** (7 dias), na versão atual (firmware 0.2.1, modelo 3D v3).
+Lista do que precisa para montar **uma caixa** (7 dias), na versão atual (firmware 0.3.0, modelo 3D v3).
 A pinagem e a ligação de cada item estão em [LIGACOES.md](LIGACOES.md).
 
 ## Obrigatórios
@@ -43,7 +43,7 @@ A pinagem e a ligação de cada item estão em [LIGACOES.md](LIGACOES.md).
 | Item | Por quê |
 |---|---|
 | 74HC595 / CD4511 | Os LEDs vão direto nos pinos do ESP32. O CD4511 é decodificador de display de 7 segmentos e não acende um LED por vez |
-| Resistores de 10 kΩ (pull-up) | Desde o firmware 0.2.1 todas as entradas usam o pull-up interno |
+| Resistores de 10 kΩ (pull-up) | Desde o firmware 0.3.0 todas as entradas usam o pull-up interno |
 | Parafusos M3 | A caixa fecha por encaixe |
 | Pedaço de filamento como pino | A dobradiça das tampas é de encaixe |
 | Biblioteca WiFiManager | O Wi-Fi é configurado pelo app |

@@ -13,7 +13,7 @@ class Notifs {
     android: AndroidNotificationDetails(
       'doses',
       'Hora do remédio',
-      channelDescription: 'Lembretes das doses da caixa de remédios',
+      channelDescription: 'Lembretes das doses da Bergadose',
       importance: Importance.max,
       priority: Priority.high,
       category: AndroidNotificationCategory.alarm,

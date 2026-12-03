@@ -1,4 +1,4 @@
-# Caixa de remédios inteligente (IoT) — contexto para o Claude Code
+# Bergadose — caixa de remédios inteligente (IoT) — contexto para o Claude Code
 
 Projeto final de uma cadeira de IoT (faculdade, Brasil). Caixa de remédios semanal com ESP32 que
 indica o dia de tomar (LED), alerta (buzzer + app), **confirma a retirada por sensor de abertura
@@ -25,13 +25,13 @@ CLAUDE.md
 docs/DOCUMENTACAO.md          documentação completa (fonte da verdade)
 docs/COMPONENTES.md, LIGACOES.md, GRAVAR-E-USAR.md, MONTAGEM-CAIXA.md   guias para o grupo
 docs/img/                     diagramas SVG (pinagem, ligações); fonte/ tem os geradores (node)
-cad/caixa_remedios.scad       modelo 3D paramétrico v3 (OpenSCAD 2021.01)
+cad/bergadose.scad       modelo 3D paramétrico v3 (OpenSCAD 2021.01)
 cad/stl/                      STLs gerados (corpo, base, 7 tampas, 3 peças de teste de 1 dia)
 cad/preview/                  prévias (montada, aberta, interior, tampas, componentes, corte do reed)
-cad/caixa_remedios_v2.scad    v2 (primeira impressão, pino de filamento) — só referência
-cad/caixa_remedios_v1.scad    v1, com parafusos — só referência
+cad/bergadose_v2.scad    v2 (primeira impressão, pino de filamento) — só referência
+cad/bergadose_v1.scad    v1, com parafusos — só referência
 cad/stl_binario.js            converte os STL do OpenSCAD para binário (deno)
-firmware/                     ESP32: sketch CaixaRemedios/ (Arduino IDE) + platformio.ini (Actions)
+firmware/                     ESP32: sketch Bergadose/ (Arduino IDE) + platformio.ini (Actions)
 app/                          app Flutter (Android); android_extra/ sobrepõe o android/ gerado no Actions
 .github/workflows/            APK do app e .bin do firmware
 ```
@@ -39,13 +39,13 @@ app/                          app Flutter (Android); android_extra/ sobrepõe o 
 ## Comandos úteis
 ```bash
 # Regenerar STLs (OpenSCAD 2021.01)
-openscad -o cad/stl/caixa_corpo.stl      -D 'part="body"'  cad/caixa_remedios.scad
-openscad -o cad/stl/caixa_base.stl       -D 'part="base"'  cad/caixa_remedios.scad
-openscad -o cad/stl/caixa_tampas_x7.stl  -D 'part="lids"'  cad/caixa_remedios.scad
+openscad -o cad/stl/caixa_corpo.stl      -D 'part="body"'  cad/bergadose.scad
+openscad -o cad/stl/caixa_base.stl       -D 'part="base"'  cad/bergadose.scad
+openscad -o cad/stl/caixa_tampas_x7.stl  -D 'part="lids"'  cad/bergadose.scad
 # Peça de teste de 1 dia
-openscad -o cad/stl/teste_corpo_1dia.stl -D n=1 -D 'part="body"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_tampa_1dia.stl -D n=1 -D 'part="lid1"' cad/caixa_remedios.scad
-openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"'  cad/caixa_remedios.scad
+openscad -o cad/stl/teste_corpo_1dia.stl -D n=1 -D 'part="body"' cad/bergadose.scad
+openscad -o cad/stl/teste_tampa_1dia.stl -D n=1 -D 'part="lid1"' cad/bergadose.scad
+openscad -o cad/stl/teste_base_1dia.stl  -D n=1 -D 'part="base"'  cad/bergadose.scad
 ```
 
 ## Próximas tarefas sugeridas (ordem)

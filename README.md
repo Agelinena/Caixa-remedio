@@ -1,4 +1,4 @@
-# Caixa de remédios inteligente (IoT)
+# Bergadose — caixa de remédios inteligente (IoT)
 
 Caixa semanal com ESP32: acende a luz do dia, apita na hora do remédio, **percebe sozinha
 quando a tampa certa é aberta** (reed switch + ímã) e avisa o cuidador se a dose atrasar.
@@ -18,7 +18,7 @@ Projeto final da cadeira de IoT.
 | Imprimir e montar a caixa, ajustar os encaixes | [docs/MONTAGEM-CAIXA.md](docs/MONTAGEM-CAIXA.md) |
 | Entender as decisões, a máquina de estados, a API e o modelo 3D a fundo | [docs/DOCUMENTACAO.md](docs/DOCUMENTACAO.md) |
 
-Versões atuais: **firmware 0.2.1** e **app 0.2.0** (arquivos prontos em **Releases**, à direita no GitHub).
+Versões atuais: **firmware 0.3.0** e **app 0.2.0** (arquivos prontos em **Releases**, à direita no GitHub).
 
 ### Estado
 
@@ -33,7 +33,7 @@ Versões atuais: **firmware 0.2.1** e **app 0.2.0** (arquivos prontos em **Relea
 
 | Pasta | O que tem |
 |---|---|
-| `firmware/CaixaRemedios/` | Programa do ESP32 (abre no Arduino IDE; também compila com PlatformIO) |
+| `firmware/Bergadose/` | Programa do ESP32 (abre no Arduino IDE; também compila com PlatformIO) |
 | `app/` | App Android (Flutter) |
 | `cad/` | Modelo 3D (OpenSCAD), STLs prontos e imagens de prévia |
 | `docs/` | Guias acima; `docs/img/` tem os diagramas e, em `docs/img/fonte/`, os scripts que os geram |
@@ -82,7 +82,7 @@ Versões atuais: **firmware 0.2.1** e **app 0.2.0** (arquivos prontos em **Relea
 ## Primeiro uso
 
 1. Grave o firmware e instale o app ([guia](docs/GRAVAR-E-USAR.md)).
-2. Ligue a caixa: a luz do meio pisca. No celular, entre na rede **CaixaRemedios-XXXX** (senha `remedios`).
+2. Ligue a caixa: a luz do meio pisca. No celular, entre na rede **Bergadose-XXXX** (senha `bergadose`).
 3. No app, toque em **Procurar caixa**, escolha o Wi-Fi da casa e digite a senha ali mesmo.
 4. Volte o celular para o Wi-Fi da casa e toque em **Concluir**.
 5. Na aba **Agenda**, cadastre os remédios e horários e toque em **Gravar na caixa**.
